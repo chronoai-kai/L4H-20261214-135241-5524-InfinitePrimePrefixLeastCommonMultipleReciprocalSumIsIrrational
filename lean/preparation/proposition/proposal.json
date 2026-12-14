@@ -1,0 +1,141 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $P$ be any infinite set of primes, and let $a_1<a_2<\\cdots$ enumerate all positive integers whose prime divisors belong to $P$.",
+      "id": "universal-enumeration-en",
+      "lean_fragment": "∀ (P : Set ℕ),\n  (∀ p ∈ P, Nat.Prime p) → P.Infinite →\n  let a : ℕ → ℕ := Nat.nth (fun n : ℕ =>\n    0 < n ∧ ∀ p : ℕ, Nat.Prime p → p ∣ n → p ∈ P)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $n\\ge 1$, set $L_n=\\operatorname{lcm}(a_1,\\ldots,a_n)$.",
+      "id": "prefix-definition-en",
+      "lean_fragment": "(Finset.range (n + 1)).lcm a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The real series\n$$\\sum_{n=1}^{\\infty}\\frac{1}{L_n}$$\nconverges, and its sum is irrational.",
+      "id": "convergence-and-irrationality-en",
+      "lean_fragment": "Irrational (tsum (fun n : ℕ => (1 : ℝ) / (prefixLcm n : ℝ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each index $n$ contributes a term, even when several indices give the same denominator.",
+      "id": "multiplicity-en",
+      "lean_fragment": "tsum (fun n : ℕ => (1 : ℝ) / (prefixLcm n : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The enumeration starts at $a_1=1$, since $1$ has no prime divisors.",
+      "id": "initial-one-en",
+      "lean_fragment": "let a : ℕ → ℕ := Nat.nth (fun n : ℕ =>\n    0 < n ∧ ∀ p : ℕ, Nat.Prime p → p ∣ n → p ∈ P)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each $L_n$ is the least common multiple in the positive integers of a nonempty prefix.",
+      "id": "nonempty-prefix-en",
+      "lean_fragment": "(Finset.range (n + 1)).lcm a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "设 $P$ 为任意无限素数集，按严格递增的顺序 $a_1<a_2<\\cdots$ 枚举所有素因子均属于 $P$ 的正整数。",
+      "id": "universal-enumeration-zh",
+      "lean_fragment": "∀ (P : Set ℕ),\n  (∀ p ∈ P, Nat.Prime p) → P.Infinite →\n  let a : ℕ → ℕ := Nat.nth (fun n : ℕ =>\n    0 < n ∧ ∀ p : ℕ, Nat.Prime p → p ∣ n → p ∈ P)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个 $n\\ge 1$，令 $L_n=\\operatorname{lcm}(a_1,\\ldots,a_n)$。",
+      "id": "prefix-definition-zh",
+      "lean_fragment": "(Finset.range (n + 1)).lcm a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "实数级数\n$$\\sum_{n=1}^{\\infty}\\frac{1}{L_n}$$\n收敛，且其和为无理数。",
+      "id": "convergence-and-irrationality-zh",
+      "lean_fragment": "Irrational (tsum (fun n : ℕ => (1 : ℝ) / (prefixLcm n : ℝ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "每个下标 $n$ 都贡献一项，分母相同的项也分别计入。",
+      "id": "multiplicity-zh",
+      "lean_fragment": "tsum (fun n : ℕ => (1 : ℝ) / (prefixLcm n : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "枚举从 $a_1=1$ 开始，因为 $1$ 没有素因子。",
+      "id": "initial-one-zh",
+      "lean_fragment": "let a : ℕ → ℕ := Nat.nth (fun n : ℕ =>\n    0 < n ∧ ∀ p : ℕ, Nat.Prime p → p ∣ n → p ∈ P)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "每个 $L_n$ 都是在正整数中对一个非空前缀取最小公倍数。",
+      "id": "nonempty-prefix-zh",
+      "lean_fragment": "(Finset.range (n + 1)).lcm a",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-4078745c3b3adacb7bae57d9a5793c4bf514ada0",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition specifies the increasing enumeration starting at one, the nonempty prefixes, and their real reciprocal sum. It supplies one closed Lean proposition for a proof or a disproof.",
+      "credit": "Paul Erdős reports the infinite-set result on printed page 106 of his 1988 Cambridge University Press chapter and calls its proof a simple exercise. His letter published in 1974 reports irrationality after removing duplicate denominators from the finite-set series.",
+      "motivation": "The chain of prefix least common multiples can repeat a denominator. Counting every occurrence gives the series whose irrationality Erdős records for every infinite set of primes.",
+      "statement": "Let $P$ be any infinite set of primes, and let $a_1<a_2<\\cdots$ enumerate all positive integers whose prime divisors belong to $P$. For each $n\\ge 1$, set $L_n=\\operatorname{lcm}(a_1,\\ldots,a_n)$.\n\nThe real series\n$$\\sum_{n=1}^{\\infty}\\frac{1}{L_n}$$\nconverges, and its sum is irrational. Each index $n$ contributes a term, even when several indices give the same denominator.",
+      "title": "Irrationality of the sum of reciprocals of prefix least common multiples for an infinite prime set"
+    },
+    "zh": {
+      "contribution": "冻结命题明确从一开始的递增枚举、非空前缀和实数倒数和，供 Lean 对同一闭合命题提交证明或否证。",
+      "credit": "Paul Erdős 在 1988 年剑桥大学出版社章节第 106 页陈述无限集结果，称证明为简单练习。他于 1974 年刊出的信件另行报告有限集去重和的无理性。",
+      "motivation": "前缀最小公倍数可能重复。把每个下标的倒数都计入，就得到 Erdős 对任意无限素数集陈述其无理性的级数。",
+      "statement": "设 $P$ 为任意无限素数集，按严格递增的顺序 $a_1<a_2<\\cdots$ 枚举所有素因子均属于 $P$ 的正整数。对每个 $n\\ge 1$，令 $L_n=\\operatorname{lcm}(a_1,\\ldots,a_n)$。\n\n实数级数\n$$\\sum_{n=1}^{\\infty}\\frac{1}{L_n}$$\n收敛，且其和为无理数。每个下标 $n$ 都贡献一项，分母相同的项也分别计入。",
+      "title": "无限素数集下前缀最小公倍数倒数和的无理性"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-135241-5524-InfinitePrimePrefixLeastCommonMultipleReciprocalSumIsIrrational",
+  "review_scope": {
+    "boundary_cases": "一无素因子并作首项，首个非空前缀为 {1}。同值分母重复计入。两个不同素数的幂使前缀 LCM 有足够增长以保证收敛。",
+    "correspondence": {
+      "conclusion": "按所有非空前缀索引取倒数的实级数可和，且和为无理数。",
+      "correspondence": "原文下标 n 对应 Lean 的 n−1，Finset.range n 给出恰 n 个索引。Mathlib 实数 tsum 的无理性蕴含可和性。",
+      "definitions": "a 由正性与素因子属于 P 的谓词递增枚举。L_n 是 a_1 至 a_n 的自然数最小公倍数。",
+      "hypotheses": "P 是自然数的任意无限子集且每个成员为素数。固定目标不加入密度条件。",
+      "reviewer": "site-review-7ibTlXxfLGNoh5TSAYFYSsPRJ8C1S6tZi-PZpIUOPis",
+      "scope": "无限素数集逐项和对应第 106 页的独立结果。有限且至少两素数的猜想与 1974 年去重和沿各自原件归功。",
+      "source_statement": "Paul Erdős 1988 年章节 PDF 第 5 页、印本第 106 页的无限素数序列段落，结论是逐个前缀 LCM 的倒数和无理。"
+    },
+    "dependencies": "冻结文件只 import Mathlib，使用 Nat.nth、Finset.range、Finset.lcm、tsum 与 Irrational。人工核对了含义，闭合目标的正式 elaboration 和证明验收待验。",
+    "domains": "P : Set ℕ 且成员皆为素数。a 与 L 的值为正自然数，倒数及 tsum 在 ℝ 中，和的有理性以 ℚ 嵌入 ℝ 判断。",
+    "nonvacuity": "全部素数集给出允许的 P。任意允许的 P 自身嵌在合格正整数中，Nat.nth 在每个索引都有合格值。",
+    "preparer": "site-publication-4078745c3b3adacb7bae57d9a5793c4bf514ada0",
+    "reviewer": "site-review-7ibTlXxfLGNoh5TSAYFYSsPRJ8C1S6tZi-PZpIUOPis",
+    "source_sha256": "057f5363bd8f8de213fa2ce0de0869842b0fc6ab48b71b164165c2903ae71c14",
+    "target_digest": "0bae2c2ecd25b46903ad7a8dba819ece6e683d6393d22328f1f71437e8ce68e4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "P. 106 (PDF page 5), the opening statement and displayed series in the paragraph beginning “Let … be an infinite sequence of primes.”",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős stated the irrationality result for infinite prime sets in 1988 and called the proof a simple exercise. The paragraph defines the series and leaves the proof to the reader.",
+    "revision": "4078745c3b3adacb7bae57d9a5793c4bf514ada0",
+    "sha256": "057f5363bd8f8de213fa2ce0de0869842b0fc6ab48b71b164165c2903ae71c14"
+  },
+  "source_digest": "057f5363bd8f8de213fa2ce0de0869842b0fc6ab48b71b164165c2903ae71c14",
+  "sources": {
+    "README.md": {
+      "sha256": "057f5363bd8f8de213fa2ce0de0869842b0fc6ab48b71b164165c2903ae71c14"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ (P : Set ℕ),\n  (∀ p ∈ P, Nat.Prime p) → P.Infinite →\n  let a : ℕ → ℕ := Nat.nth (fun n : ℕ =>\n    0 < n ∧ ∀ p : ℕ, Nat.Prime p → p ∣ n → p ∈ P)\n  let prefixLcm : ℕ → ℕ := fun n => (Finset.range (n + 1)).lcm a\n  Irrational (tsum (fun n : ℕ => (1 : ℝ) / (prefixLcm n : ℝ)))\n)\n",
+    "state": "preparing",
+    "target_digest": "0bae2c2ecd25b46903ad7a8dba819ece6e683d6393d22328f1f71437e8ce68e4"
+  },
+  "target_id": "proposition"
+}
